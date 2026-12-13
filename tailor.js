@@ -98,7 +98,7 @@
                  "walk-forward", "evaluation", "preregist", "explainab", "red-team"],
       skills: ["Python", "SQL", "Whisper", "Claude", "OpenRouter", "Git", "GitHub", "Statistical Analysis",
                "Reproducible Experimentation", "Ollama", "GGUF Quantisation", "VRAM Budgeting", "pytest"],
-      groups: ["Machine Learning", "Quant Systems"]
+      groups: ["Machine Learning", "ML Research Topics", "Quant Systems"]
     },
     data: {
       label: "Data & databases",

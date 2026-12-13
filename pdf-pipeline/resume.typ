@@ -17,7 +17,7 @@
 // ── Page ───────────────────────────────────────────────────────────────────
 #set page(
   paper: "a4",
-  margin: (top: 1.1cm, bottom: 1.1cm, left: 1.5cm, right: 1.5cm),
+  margin: (top: 0.8cm, bottom: 0.8cm, left: 1.5cm, right: 1.5cm),
   fill: white,
 )
 #set text(font: ("PT Sans", "Helvetica Neue", "Liberation Sans", "DejaVu Sans", "Arial"), size: 8pt, fill: c-body, lang: "en")

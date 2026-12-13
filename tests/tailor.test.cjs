@@ -122,7 +122,7 @@ describe("filtering", () => {
     for (const k of ["Burp Suite CE", "OWASP ZAP", "nmap", "Kali Linux", "IDOR & Auth-Bypass Testing", "Blind & Error-Based SQLi"]) assert.ok(s.includes(k), "missing " + k);
     for (const k of ["React", "Expo", "React Native", "XGBoost"]) assert.ok(!s.includes(k), "should hide " + k);
     assert.equal(projectNames(sel)[0], "NetworkAudit");
-    assert.ok(sel.sections.experience[0].included);
+    assert.ok(sel.sections.experience.every(e => e.included));
   });
 
   test("Machine Learning Engineer: ML group in, PromptGuard first", () => {
@@ -167,14 +167,14 @@ describe("filtering", () => {
 
   test("maxHighlights trims bullets by relevance and reports the count", () => {
     const sel = T.tailor(RESUME, "Front End Developer", {});
-    const exp = sel.sections.experience[0];
+    const exp = sel.sections.experience.find(e => e.item.org.includes("TabNet"));
+    const master = RESUME.experience.find(e => e.org.includes("TabNet")).highlights;
     assert.equal(exp.highlights.length, 3);
-    assert.equal(exp.trimmed, 1);
+    assert.equal(exp.trimmed, master.length - 3);
     // order preserved from the master list
-    const master = RESUME.experience[0].highlights;
     assert.equal(JSON.stringify(exp.highlights), JSON.stringify(master.filter(h => exp.highlights.includes(h))));
     const full = T.tailor(RESUME, "Front End Developer", { fullHighlights: [exp.key] });
-    assert.equal(full.sections.experience[0].highlights.length, master.length);
+    assert.equal(full.sections.experience.find(e => e.item.org.includes("TabNet")).highlights.length, master.length);
   });
 });
 
@@ -228,8 +228,9 @@ describe("document builder", () => {
     assert.equal(JSON.stringify(doc.profile.roles), JSON.stringify(["Front End Developer"]));
     assert.equal(doc.profile.tailoredFor, "Front End Developer");
     assert.equal(doc.aboutParagraphs.length, 1);
-    assert.equal(doc.experience[0].highlights.length, 3);
-    assert.equal(RESUME.experience[0].highlights.length, 4);
+    const tabnet = doc.experience.find(e => e.org.includes("TabNet"));
+    assert.equal(tabnet.highlights.length, 3);
+    assert.ok(RESUME.experience.find(e => e.org.includes("TabNet")).highlights.length > 3);
   });
   test("full document equals the master data", () => {
     const doc = T.buildDocument(RESUME, T.tailor(RESUME, null, {}));

@@ -92,9 +92,10 @@ test.describe("tailoring", () => {
     await expect(page.locator("#dlLabel")).toContainText("Front End Developer");
     await expect(page.locator("#masterLink")).toBeVisible();
     // trimmed experience bullets with a "show" control
-    await expect(page.locator("#experienceList .hl li")).toHaveCount(3);
-    await page.locator("#experienceList .more button").click();
-    await expect(page.locator("#experienceList .hl li")).toHaveCount(RESUME.experience[0].highlights.length);
+    const tabnet = page.locator("#experienceList .entry", { hasText: "TabNet" });
+    await expect(tabnet.locator(".hl li")).toHaveCount(3);
+    await tabnet.locator(".more button").click();
+    await expect(tabnet.locator(".hl li")).toHaveCount(RESUME.experience.find(e => e.org.includes("TabNet")).highlights.length);
   });
 
   test("search bar: partial and alias queries resolve, free text builds a custom role", async ({ page }) => {
