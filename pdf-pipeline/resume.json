@@ -13,7 +13,7 @@
     "summary": "I build and study security systems end to end — from <strong>zero-trust maturity frameworks</strong> and <strong>prompt-injection detection</strong> to IoMT threat modelling, deepfake analysis, and deployed apps. Research depth paired with shipping real tools.",
     "focus": "security-research",
     "location": "Bengaluru, IN",
-    "lastUpdated": "Oct 2026",
+    "lastUpdated": "Dec 2026",
     "website": "adityabidappa.netlify.app"
   },
   "contact": [
@@ -58,6 +58,14 @@
     {
       "lab": "Studying",
       "val": "B.Tech Cybersecurity, DSU"
+    },
+    {
+      "lab": "Interning",
+      "val": "AI Factory, DSU"
+    },
+    {
+      "lab": "Leading",
+      "val": "Cybersecurity Club (President)"
     },
     {
       "lab": "Writing",
@@ -107,6 +115,7 @@
         "SQL",
         "Bash",
         "PowerShell",
+        "JavaScript",
         "TypeScript",
         "HTML",
         "LaTeX"
@@ -117,6 +126,7 @@
       "items": [
         "FastAPI",
         "Express",
+        "Node.js",
         "React",
         "React Native",
         "Expo",
@@ -435,6 +445,16 @@
   ],
   "experience": [
     {
+      "role": "Research / Development Intern",
+      "org": "Dayananda Sagar University — Department of AI Factory",
+      "start": "Oct 2026",
+      "end": null,
+      "current": true,
+      "highlights": [
+        "Support core engineering and research teams in the Department of AI Factory on intelligent system workflows and data-pipeline optimisation."
+      ]
+    },
+    {
       "role": "Cybersecurity Intern",
       "org": "TabNet Security — Arova Fitness",
       "start": "Jun 2026",
@@ -442,6 +462,7 @@
       "current": false,
       "highlights": [
         "Conducted authorized pentest on arovafitness.com and REST API (api.arovafitness.com) using Kali Linux and Burp Suite Community Edition — DNS/WHOIS recon, TLS review, HTTP header analysis, gobuster directory enumeration, and JavaScript bundle reverse-engineering to uncover an Express.js backend behind Cloudflare and map CORS preflight exposure on authentication-gated endpoints.",
+        "Ran the engagement end to end in four phases across three environments (production, staging and the staging API), with HexStrike MCP on Kali Linux handling the tooling side.",
         "Parsed OpenAPI specification to catalog 86+ production endpoints across External API, Gym Panel API, and Fitness API services (73 JWT-authenticated, 18 unauthenticated, 22 AI-backed); produced a 352-route API surface map and structured findings reports covering open ports, service versions, and endpoint-level vulnerabilities.",
         "Completed two assessment phases yielding 16 total findings (5 Phase 1 unauthenticated, 11 Phase 2 authenticated), including two Critical-severity vulnerabilities — premium plan escalation via PUT /api/user/plan and OTP invalidation flaws — validated via IDOR-style token-swapping and Hoppscotch functional test cases.",
         "Architected 192-row exercise library (100 Warmup + 92 Cardio, 12-column schema); built Python/openpyxl data pipeline and Google Apps Script automation to bulk-rename and organize image assets in Drive with lowercase-underscore-numbered convention, validating the platform's live admin category system."
