@@ -78,7 +78,7 @@ describe("content per role", () => {
       assert.ok(r.text.includes(needle), "missing: " + needle);
     }
     assert.ok(r.links.includes("mailto:adityabidappa@gmail.com"));
-    assert.ok(r.links.includes("https://github.com/BrownJesus69/promptguard"));
+    assert.ok(r.links.includes("https://github.com/BrownJesus69/networkaudit"));
     assert.ok(/R.sum./.test(r.info.Title) && r.info.Title.includes(RESUME.profile.name));
     assert.equal(r.info.Author, RESUME.profile.name);
   });
